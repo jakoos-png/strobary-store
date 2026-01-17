@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الفراولة 🍓</title>
+<style>
+* { box-sizing: border-box; }
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(270deg,#f4f4f4,#ffe4e1,#f4f4f4);
+    background-size: 400% 400%;
+    animation: bgMain 15s infinite;
+}
+
+@keyframes bgMain{
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header{
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.shop{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+    padding: 25px;
+}
+
+.product{
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.product:hover{
+    transform: translateY(-8px);
+}
+
+.product img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product h3{
+    font-size: 20px;
+    margin: 15px 0 10px 0;
+}
+
+.price{
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+button{
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover{
+    background: #0056b3;
+}
+
+footer{
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* ===== Modal styles ===== */
+.modal{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+}
+
+.modal-content{
+    background: white;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 900px;
+    min-height: 80%;
+    position: relative;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn{
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 5px 14px;
+    cursor: pointer;
+}
+
+.modal img{
+    max-width: 100%;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.modal h1{ font-size: 28px; }
+.modal h2{ font-size: 22px; }
+.modal p, .modal li, .modal ol, .modal ul{
+    font-size: 18px;
+    line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>متجر الفراولة 🍓</h1>
+<p>سهل وسريع الاستعمال</p>
+</header>
+
+<section class="shop">
+
+<!-- المنتج الأول: Pokémon -->
+<div class="product">
+<img src="https://images.pokemontcg.io/base1/4_hires.png" alt="Pokémon Card">
+<h3>بوكيمون 10</h3>
+<p class="price">20،000 L.L.</p>
+<button onclick="showModal('pokemon')">معلومات أكثر</button>
+</div>
+
+<!-- المنتج الثاني: خرز وردي -->
+<div class="product">
+<img src="https://intrinsictrading.com/cdn/shop/files/il_fullxfull.6028768308_44h6_900x.progressive.jpg?v=1717644445" alt="خرز وردي">
+<h3>خرز وردي 10</h3>
+<p class="price">50،000 L.L.</p>
+<button onclick="showModal('bracelet')">معلومات أكثر</button>
+</div>
+
+<!-- المنتج الثالث: جلل -->
+<div class="product">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9KBYSFLnRxQZq8beIcHeTxwfLYDriTYKamLW_PanwEQ&s=10" alt="جلل">
+<h3>جلل حبة 7</h3>
+<p class="price">40،000 L.L.</p>
+<button onclick="showModal('marbles')">معلومات أكثر</button>
+</div>
+
+<!-- المنتج الرابع: خرز بني -->
+<div class="product">
+<img src="https://www.thesouthamptonbeadshop.co.uk/user/products/8mm-MauveJadeite-Round.jpg" alt="خرز بني">
+<h3>خرز بني 10 حبة</h3>
+<p class="price">50،000 L.L.</p>
+<button onclick="showModal('brownBeads')">معلومات أكثر</button>
+</div>
+
+</section>
+
+<footer>
+للطلب: تيك توك / يوتيوب — متجر الفراولة
+</footer>
+
+<!-- Modal structure -->
+<div id="modal" class="modal">
+<div class="modal-content" id="modalContent">
+<button class="close-btn" onclick="closeModal()">×</button>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<script>
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+const modalContent = document.getElementById('modalContent');
+
+function showModal(product){
+    let content = '';
+    let bg = '';
+
+    if(product==='pokemon'){
+        bg = 'linear-gradient(270deg,#ffcb05,#3b4cca,#ffcb05)';
+        content = `
+        <h1>🎴 Pokémon Trading Card Game (TCG)</h1>
+        <p>لعبة Pokémon TCG هي لعبة بطاقات استراتيجية تعتمد على التفكير والتخطيط. كل لاعب يستخدم مجموعة بطاقات (Deck) لمحاربة خصمه باستخدام بوكيمونات مختلفة.</p>
+        <h2>🧩 أنواع البطاقات</h2>
+        <ul>
+            <li><b>بطاقات Pokémon:</b> تمثل الكائنات التي تقاتل.</li>
+            <li><b>بطاقات الطاقة:</b> تُستخدم لتنفيذ الهجمات.</li>
+            <li><b>بطاقات المدرب:</b> تساعدك بأدوات وخطط خاصة.</li>
+        </ul>
+        <h2>🎯 طريقة اللعب</h2>
+        <ol>
+            <li>كل لاعب يبدأ بـ 60 بطاقة.</li>
+            <li>اختيار Pokémon نشط ووضع احتياطي.</li>
+            <li>استخدام بطاقات الطاقة للهجوم.</li>
+            <li>كلما هزمت بوكيمون للخصم تحصل على بطاقة جائزة.</li>
+        </ol>
+        <h2>🖼 أمثلة بطاقات</h2>
+        <img src="https://images.pokemontcg.io/base1/4_hires.png" alt="بطاقة بوكيمون">
+        <img src="https://images.pokemontcg.io/base1/1_hires.png" alt="بطاقة بوكيمون 2">
+        <img src="https://images.pokemontcg.io/base1/58_hires.png" alt="بطاقة بوكيمون 3">
+        `;
+    }
+    else if(product==='bracelet'){
+        bg = 'linear-gradient(270deg,#fbc2eb,#a6c1ee,#fbc2eb)';
+        content = `
+        <h1>💖 كيفية صنع سوار بالخرز والخيط</h1>
+        <h2>الأدوات</h2>
+        <ul>
+            <li>خرز</li>
+            <li>خيط نايلون</li>
+            <li>مقص</li>
+        </ul>
+        <h2>الخطوات</h2>
+        <ol>
+            <li>قص الخيط بالطول المناسب.</li>
+            <li>إدخال الخرز حسب التصميم.</li>
+            <li>ربط عقدة قوية.</li>
+        </ol>
+        `;
+    }
+    else if(product==='marbles'){
+        bg = 'linear-gradient(270deg,#c2e9fb,#a1c4fd,#c2e9fb)';
+        content = `
+        <h1>🔵 لعبة الجلل (Marbles)</h1>
+        <p>الجلل هي لعبة شعبية قديمة يلعبها الأطفال باستخدام كرات زجاجية صغيرة. تعتمد على التركيز، الدقة، والمهارة.</p>
+        <h2>🎒 الأدوات المطلوبة</h2>
+        <ul>
+            <li>جلل (كرات زجاجية)</li>
+            <li>أرض مستوية أو ساحة لعب</li>
+        </ul>
+        <h2>🎯 طريقة اللعب</h2>
+        <ol>
+            <li>ضع عدة جلل على الأرض.</li>
+            <li>قف على مسافة قصيرة.</li>
+            <li>صوّب جلّتك باتجاه الجلل الأخرى.</li>
+            <li>كل جلة تُصيبها تصبح ملكك.</li>
+        </ol>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Marbles-children.jpg" alt="Marbles game">
+        `;
+    }
+    else if(product==='brownBeads'){
+        bg = 'linear-gradient(270deg,#a0522d,#deb887,#a0522d)';
+        content = `
+        <h1>💼 معلومات عن الخرز البني</h1>
+        <p>الخرز البني يستخدم في صناعة الأساور والعقود بتصاميم دافئة وطبيعية. يمكن دمجه مع خرز بألوان مختلفة لإبداع تصميم فريد.</p>
+        <h2>🎨 أفكار للتصميم</h2>
+        <ul>
+            <li>دمج الخرز البني مع الخرز الذهبي لإطلالة فاخرة.</li>
+            <li>استخدام الخرز البني مع الخرز الخشبي لتصميم طبيعي.</li>
+            <li>عمل سوار متدرج اللون من البني الفاتح إلى الغامق.</li>
+        </ul>
+        <h2>🛠 الأدوات المطلوبة</h2>
+        <ul>
+            <li>خرز بني</li>
+            <li>خيط نايلون أو خيط سلك</li>
+            <li>مقص</li>
+        </ul>
+        <h2>🔧 خطوات بسيطة</h2>
+        <ol>
+            <li>قص الخيط حسب الطول المطلوب.</li>
+            <li>أدخل الخرز حسب التصميم.</li>
+            <li>اربط عقدة محكمة في النهاية.</li>
+        </ol>
+        <img src="https://www.thesouthamptonbeadshop.co.uk/user/products/8mm-MauveJadeite-Round.jpg" alt="خرز بني">
+        `;
+    }
+
+    modalContent.style.background = bg;
+    modalBody.innerHTML = content;
+    modal.style.display = 'block';
+}
+
+function closeModal(){
+    modal.style.display = 'none';
+}
+</script>
+
+</body>
+</html>
